@@ -1,0 +1,18 @@
+# SRK 依赖清单
+#
+# 核心内核（srk/state, srk/compiler, srk/runtime, srk/security, srk/storage,
+# srk/observability, srk/adapters, srk/pipeline.py, srk/interfaces/cli_entry.py,
+# srk/interfaces/http_api.py）—— 零第三方依赖，只用Python标准库。
+# 这是刻意的设计原则（最小依赖 = 减少供应链风险，见binance_futures_adapter.py
+# 和 ollama_llm.py 的设计说明），不是遗漏。
+#
+# 与参考实现(forge_srk)的关键差异：
+# 参考实现的requirements.txt要求 fastapi/uvicorn/pydantic/aiohttp 四个第三方库，
+# 但实际只用来实现一个只读查询接口和一次HTTP调用——本版本已改用标准库
+# http.server 和 urllib 实现同等功能，不需要这些依赖。
+#
+# 如果你未来想要更完整的HTTP框架特性（自动生成OpenAPI文档、更复杂的路由等），
+# 可以自行安装并替换 srk/interfaces/http_api.py 的实现，但这不是运行本项目
+# 核心功能（run_ws001.py / cli_entry.py demo）的必需前提。
+#
+# 需要Python 3.7及以上版本（使用了dataclasses标准库）。
